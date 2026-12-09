@@ -66,9 +66,21 @@ export const metadata: Metadata = {
 
 const localBusinessJsonLd = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
+  "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
   "@id": "https://www.maxgreenenergy.com.pk/#organization",
   name: "MaxGreen Energy",
+  legalName: "MaxGreen Energy (Pvt.) Ltd.",
+  description:
+    "Solar energy company in Pakistan: NEPRA-compliant solar systems for homes, businesses and industry in Karachi, Lahore and Islamabad, plus solar geysers.",
+  logo: "https://www.maxgreenenergy.com.pk/images/MaxGreen-logo.png",
+  knowsAbout: [
+    "Solar panel installation",
+    "On-grid, hybrid and off-grid solar systems",
+    "NEPRA net metering",
+    "Solar inverters and batteries",
+    "Solar water geysers",
+    "Commercial and industrial solar",
+  ],
   image: "https://www.maxgreenenergy.com.pk/images/maxgreen-favicon.png",
   url: "https://www.maxgreenenergy.com.pk",
   telephone: "+92-300-0341048",
@@ -104,7 +116,7 @@ const localBusinessJsonLd = {
   aggregateRating: {
     "@type": "AggregateRating",
     ratingValue: "5.0",
-    reviewCount: "43",
+    reviewCount: "44",
   },
 };
 

@@ -22,6 +22,7 @@ const staticRoutes = [
   "/privacy",
   "/terms",
   "/solar-geyser",
+  "/best-solar-company-in-pakistan",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

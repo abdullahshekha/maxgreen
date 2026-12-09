@@ -6,6 +6,8 @@ import Navbar from "@/components/ui/Navbar";
 import Footer from "@/components/ui/Footer";
 import PageHero from "@/components/ui/PageHero";
 import FAQ from "@/components/sections/FAQ";
+import GoogleReviews from "@/components/sections/GoogleReviews";
+import SiloGuides from "@/components/sections/SiloGuides";
 import TrackedContactLink from "@/components/TrackedContactLink";
 
 export const metadata: Metadata = {
@@ -45,38 +47,6 @@ const reasons = [
   },
 ];
 
-const karachiGuides = [
-  {
-    title: "Commercial Solar in Karachi",
-    description: "Offices, factories, warehouses, hospitals and more: how commercial solar works and what to check first.",
-    href: "/blogs/commercial-solar-in-karachi-offices-factories-warehouses-hospitals/",
-  },
-  {
-    title: "Net Metering in Karachi: K-Electric Process and 2026 Rules",
-    description: "How the new export credit model works, system limits and the application steps.",
-    href: "/blogs/net-metering-in-karachi-k-electric-process-and-2026-rules/",
-  },
-  {
-    title: "How to Choose a Solar Company in Karachi",
-    description: "Ten questions to ask about experience, equipment, net metering, warranty and after-sales support.",
-    href: "/blogs/how-to-choose-a-solar-company-in-karachi/",
-  },
-  {
-    title: "Solar Panels in Karachi: Humidity, Salt Air and Dust",
-    description: "How Karachi's coastal climate affects panels, structures and inverters.",
-    href: "/blogs/solar-panels-in-karachi-humidity-salt-air-and-dust/",
-  },
-  {
-    title: "Top 10 Solar Companies in Karachi",
-    description: "What to look for when comparing the main solar companies in the city.",
-    href: "/blogs/top-10-solar-companies-in-karachi/",
-  },
-  {
-    title: "Solar Geysers in Karachi",
-    description: "Cut gas and electricity use for hot water with a solar geyser.",
-    href: "/blogs/solar-geysers-in-karachi/",
-  },
-];
 
 // Real Karachi installations, same facts as /projects (title, size, image).
 const karachiProjects = [
@@ -337,27 +307,15 @@ export default function KarachiPage() {
         </div>
       </section>
 
-      {/* Karachi guides (internal links to the content cluster) */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <span className="inline-block text-green-600 font-bold text-sm tracking-widest uppercase mb-3">
-              Karachi Solar Guides
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-5">
-              Guides for Solar in Karachi
-            </h2>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {karachiGuides.map((g) => (
-              <Link key={g.href} href={g.href} className="block rounded-2xl border border-gray-100 p-6 hover:shadow-xl transition-all">
-                <h3 className="font-extrabold text-gray-900 text-base mb-2">{g.title}</h3>
-                <p className="text-gray-500 text-sm leading-relaxed">{g.description}</p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Real Google reviews, then the Karachi silo: this page is the pillar, see src/lib/silos.ts */}
+      <GoogleReviews heading="What Karachi customers say about MaxGreen on Google" />
+
+      <SiloGuides
+        siloKey="karachi"
+        label="Karachi Solar Guides"
+        heading="Guides for Solar in Karachi"
+        intro="How to choose a solar company, K-Electric net metering, coastal-climate design and system prices, written for Karachi homes and businesses."
+      />
 
       <FAQ items={karachiFaqs} />
 

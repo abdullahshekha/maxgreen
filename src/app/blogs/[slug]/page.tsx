@@ -1,3 +1,4 @@
+import SiloNav from "@/components/sections/SiloNav";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
@@ -176,9 +177,28 @@ export default async function BlogPostPage({ params }: Props) {
   const prev = currentIndex < blogs.length - 1 ? blogs[currentIndex + 1] : null;
   const next = currentIndex > 0 ? blogs[currentIndex - 1] : null;
 
+  const postUrl = `https://www.maxgreenenergy.com.pk/blogs/${blog.slug}`;
+  const wordCount = blog.sections.reduce(
+    (n, s) => n + s.content.split(/\s+/).filter(Boolean).length,
+    0
+  );
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://www.maxgreenenergy.com.pk/" },
+      { "@type": "ListItem", position: 2, name: "Blogs", item: "https://www.maxgreenenergy.com.pk/blogs/" },
+      { "@type": "ListItem", position: 3, name: blog.title, item: postUrl },
+    ],
+  };
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
+    mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
+    inLanguage: "en",
+    wordCount,
     headline: blog.title,
     description: blog.metaDescription,
     datePublished: blog.date,
@@ -188,8 +208,13 @@ export default async function BlogPostPage({ params }: Props) {
         : { "@type": "Organization", name: blog.author, url: "https://www.maxgreenenergy.com.pk" },
     publisher: {
       "@type": "Organization",
+      "@id": "https://www.maxgreenenergy.com.pk/#organization",
       name: "MaxGreen Energy",
       url: "https://www.maxgreenenergy.com.pk",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://www.maxgreenenergy.com.pk/images/MaxGreen-logo.png",
+      },
     },
     image: `https://www.maxgreenenergy.com.pk${blog.featuredImage}`,
     url: `https://www.maxgreenenergy.com.pk/blogs/${blog.slug}`,
@@ -201,6 +226,10 @@ export default async function BlogPostPage({ params }: Props) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <Navbar />
 
@@ -285,6 +314,7 @@ export default async function BlogPostPage({ params }: Props) {
         <div className="prose-like">
           {blog.sections.map((section, i) => renderSection(section, i))}
         </div>
+        <SiloNav slug={blog.slug} />
 
         {/* CTA */}
         <div className="mt-16 rounded-3xl bg-green-950 p-8 sm:p-12 text-center">
