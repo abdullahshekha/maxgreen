@@ -66,8 +66,8 @@ const evidence = [
 
 const hubs = [
   { title: "Solar company in Karachi", text: "Office in DHA Phase 6, K-Electric net metering, 10 kW to 1 MW projects.", href: "/solar-solutions-company-karachi/" },
-  { title: "Solar company in Lahore", text: "Office in DHA Phase 6, with a guide to LESCO net metering.", href: "/solar-solutions-lahore-company/" },
-  { title: "Solar company in Islamabad", text: "Solar for Islamabad homes and businesses, with a guide to IESCO net metering.", href: "/solar-solutions-islamabad/" },
+  { title: "Solar company in Lahore", text: "Office in DHA Phase 6, with LESCO net metering applications handled for you.", href: "/solar-solutions-lahore-company/" },
+  { title: "Solar company in Islamabad", text: "Solar for Islamabad homes and businesses, with IESCO net metering applications handled for you.", href: "/solar-solutions-islamabad/" },
   { title: "Residential solar", text: "On-grid, hybrid and off-grid systems for homes.", href: "/solar-system-for-home/" },
   { title: "Commercial solar", text: "Offices, shops, schools, hospitals and other commercial buildings.", href: "/commercial/" },
   { title: "Industrial solar", text: "Large systems for factories and plants.", href: "/industrial/" },
@@ -88,7 +88,12 @@ const faqs = [
   {
     question: "Does a solar company handle net metering for me?",
     answer:
-      "A good one should: it prepares and submits the application to your electricity company (K-Electric in Karachi, LESCO in Lahore, IESCO in Islamabad and Rawalpindi) and tells you which rules apply. Net metering rules changed in 2026, so ask how your export will be credited before you sign. In Karachi, MaxGreen prepares and submits the K-Electric application for its customers.",
+      "A good one should: it prepares and submits the application to your electricity company (K-Electric in Karachi, LESCO in Lahore, IESCO in Islamabad and Rawalpindi) and tells you which rules apply. Net metering rules changed in 2026, so ask how your export will be credited before you sign. MaxGreen prepares and submits the application for its customers in all three cities, to K-Electric, LESCO or IESCO.",
+  },
+  {
+    question: "Can I finance a solar system in Pakistan?",
+    answer:
+      "Yes. Solar financing is arranged through banks, so the terms, eligibility and approval are set by the bank. Ask us about financing during your free site assessment and we will tell you what applies to your system size.",
   },
   {
     question: "Is the cheapest solar quote the best one?",
@@ -201,7 +206,7 @@ export default function BestSolarCompanyPakistanPage() {
           <ul className="space-y-4">
             {[
               "Track record: 2,100+ installations over 9+ years, with Karachi projects listed from 10 kW to 1 MW on our projects page.",
-              "Net metering: in Karachi we prepare and submit the K-Electric application, and we explain which net metering rules apply to your system.",
+              "Net metering: we prepare and submit your application to K-Electric, LESCO or IESCO, and explain which net metering rules apply to your system.",
               "Site visit first: we offer a free site assessment and custom system design before you receive a quotation.",
               "After-sales: 2 years of after-sales service.",
               `Reviews: ${GOOGLE_RATING} out of 5 from ${GOOGLE_REVIEW_COUNT} Google reviews, which you can read in full on our Google Business Profile.`,
