@@ -2,6 +2,7 @@ export const GOOGLE_ADS_ID = "AW-677487887";
 export const GA4_ID = "G-8LD4K709ZV";
 export const CLARITY_PROJECT_ID = "y7vjneung2";
 export const META_PIXEL_ID = "2338526033244683";
+export const OPENAI_PIXEL_ID = "SLhJkNtMXWAjNTgy5U75tG";
 
 type ConversionLabel = "whatsapp_click" | "phone_click" | "email_click" | "lead_form_submit";
 
@@ -16,6 +17,7 @@ declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void;
     fbq?: (...args: unknown[]) => void;
+    oaiq?: (...args: unknown[]) => void;
   }
 }
 
@@ -37,5 +39,9 @@ export function trackConversion(label: ConversionLabel, contentName?: string) {
     const { event, method } = META_EVENT[label];
     const name = contentName ?? method;
     window.fbq("track", event, name ? { content_name: name } : {});
+  }
+  // ChatGPT Ads pixel: only form submits are reported, as the custom event "formsubmit"
+  if (window.oaiq && label === "lead_form_submit") {
+    window.oaiq("measure", "custom", { type: "custom" }, { custom_event_name: "formsubmit" });
   }
 }

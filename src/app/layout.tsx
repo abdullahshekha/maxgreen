@@ -5,7 +5,7 @@ import "./globals.css";
 import SurveyPopup from "@/components/SurveyPopup";
 import WhatsappButton from "@/components/WhatsappButton";
 import AttributionTracker from "@/components/AttributionTracker";
-import { GOOGLE_ADS_ID, GA4_ID, CLARITY_PROJECT_ID, META_PIXEL_ID } from "@/lib/gtag";
+import { GOOGLE_ADS_ID, GA4_ID, CLARITY_PROJECT_ID, META_PIXEL_ID, OPENAI_PIXEL_ID } from "@/lib/gtag";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -179,6 +179,21 @@ export default function RootLayout({
             src={`https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`}
           />
         </noscript>
+
+        {/* ChatGPT Ads pixel (OpenAI) — base code; the form-submit event fires from trackConversion() */}
+        <Script id="openai-pixel" strategy="afterInteractive">
+          {`
+            !function(w,d,s,u){
+              if(w.oaiq)return;
+              var q=function(){q.q.push(arguments)};
+              q.q=[];w.oaiq=q;
+              var j=d.createElement(s);j.async=1;j.src=u;
+              var f=d.getElementsByTagName(s)[0];
+              f.parentNode.insertBefore(j,f);
+            }(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
+            oaiq("init",{pixelId:"${OPENAI_PIXEL_ID}",debug:true});
+          `}
+        </Script>
 
         {children}
 
