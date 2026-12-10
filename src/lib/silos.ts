@@ -34,6 +34,8 @@ export const SILOS: Record<SiloKey, Silo> = {
       "10-kw-solar-system-price-in-karachi-2026-guide",
       "20-kw-solar-system-price-in-karachi-city",
       "solar-geysers-in-karachi",
+      "solar-panel-installation-in-karachi-step-by-step",
+      "solar-for-bungalows-apartments-karachi-dha-clifton-gulshan",
     ],
   },
   pakistan: {
@@ -52,6 +54,12 @@ export const SILOS: Record<SiloKey, Silo> = {
       "net-metering-in-lahore-lesco-process-and-2026-rules",
       "net-metering-in-islamabad-rawalpindi-iesco-process-and-2026-rules",
       "solar-geyser-price-in-pakistan",
+      "how-many-kw-solar-system-do-i-need-pakistan",
+      "why-on-grid-solar-stops-during-power-cut-pakistan",
+      "solar-panel-inverter-warranties-explained-pakistan",
+      "how-to-compare-solar-quotes-pakistan-checklist",
+      "how-long-do-solar-panels-inverters-batteries-last-pakistan",
+      "is-your-roof-ready-for-solar-space-shade-direction-strength",
     ],
   },
 };
