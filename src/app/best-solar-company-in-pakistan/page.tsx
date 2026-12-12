@@ -57,6 +57,24 @@ const checks = [
   },
 ];
 
+// Credentials: copied from the certificates in /Certifications (supplied by the client 2026-12-12).
+// The PPIB enlistment is capped at 500 kW and valid for Islamabad Capital Territory, Punjab and Sindh
+// only, so keep this wording exact and never imply approval above those limits.
+const credentials = [
+  {
+    title: "Government-enlisted solar installer",
+    detail:
+      "Enlisted by the Private Power & Infrastructure Board (PPIB), Ministry of Energy, as an installer in Category C-2 under the Alternative Energy Development Board (Certification) Regulations, 2021, for solar and wind on-grid and off-grid installations up to 500 kW in Islamabad Capital Territory, Punjab and Sindh.",
+    ref: "Certificate No. CR/26/185/C-2, issued 20 November 2026, valid until 30 June 2027 and extendable by PPIB up to 19 November 2029.",
+  },
+  {
+    title: "Pakistan Engineering Council licence",
+    detail:
+      "Licensed by the Pakistan Engineering Council as a constructor under its 1987 bye-laws, Category C4, with solar energy among its fields of specialisation.",
+    ref: "Licence No. 22935, valid until 30 June 2027.",
+  },
+];
+
 const evidence = [
   { stat: "2,100+", label: "solar installations completed" },
   { stat: "9+", label: "years of experience" },
@@ -78,7 +96,7 @@ const faqs = [
   {
     question: "Which is the best solar company in Pakistan?",
     answer:
-      "There is no official ranking, so the best company for you is the one that passes the checks on this page: certified, handles net metering, inspects your site, names its equipment, backs its warranty and has reviews you can verify. MaxGreen Energy has completed 2,100+ installations over 9+ years and holds a 5.0 rating from 44 Google reviews. We encourage you to check any company, including us, against the same list.",
+      "There is no official ranking, so the best company for you is the one that passes the checks on this page: certified, handles net metering, inspects your site, names its equipment, backs its warranty and has reviews you can verify. MaxGreen Energy has completed 2,100+ installations over 9+ years, is enlisted by PPIB as an AEDB Category C-2 installer and licensed by the Pakistan Engineering Council (Category C4), and holds a 5.0 rating from 44 Google reviews. We encourage you to check any company, including us, against the same list.",
   },
   {
     question: "How can I check that a solar installer in Pakistan is genuine?",
@@ -199,6 +217,28 @@ export default function BestSolarCompanyPakistanPage() {
         </div>
       </section>
 
+      {/* Credentials */}
+      <section className="py-20 bg-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <span className="inline-block text-green-600 font-bold text-sm tracking-widest uppercase mb-3">Certified</span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-5">MaxGreen&apos;s Certifications</h2>
+            <p className="text-gray-500 text-lg max-w-3xl mx-auto">
+              Check number one on the list is certification, so here are ours, with the certificate numbers you can verify.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2 gap-6">
+            {credentials.map((c) => (
+              <div key={c.title} className="rounded-2xl border border-gray-100 p-8 shadow-sm">
+                <h3 className="font-extrabold text-gray-900 text-lg mb-3">{c.title}</h3>
+                <p className="text-gray-600 text-sm leading-relaxed mb-3">{c.detail}</p>
+                <p className="text-gray-500 text-sm font-semibold">{c.ref}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* How MaxGreen measures up */}
       <section className="py-20 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -206,6 +246,7 @@ export default function BestSolarCompanyPakistanPage() {
           <ul className="space-y-4">
             {[
               "Track record: 2,100+ installations over 9+ years, with Karachi projects listed from 10 kW to 1 MW on our projects page.",
+              "Certified: PPIB-enlisted AEDB Category C-2 installer (up to 500 kW, Islamabad, Punjab and Sindh) and a Pakistan Engineering Council C4 licence holder, with certificate numbers above.",
               "Net metering: we prepare and submit your application to K-Electric, LESCO or IESCO, and explain which net metering rules apply to your system.",
               "Site visit first: we offer a free site assessment and custom system design before you receive a quotation.",
               "After-sales: 2 years of after-sales service.",
