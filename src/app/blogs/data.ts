@@ -2455,7 +2455,7 @@ export const blogs = ([
   // ─── BLOG 60 ─────────────────────────────────────────────────────────
   {
     slug: "on-grid-solar-inverters-goodwe-vs-sungrow-inverters",
-    title: "On-Grid Solar Inverters: Goodwe Vs Sungrow Inverters",
+    title: "GoodWe vs Sungrow Inverters in Pakistan: Which Is Better? (2026)",
     metaDescription: "GoodWe vs Sungrow on-grid solar inverters compared on features, performance and efficiency, with a clear verdict on which suits your system.",
     date: "2025-11-12",
     category: "Residential",
@@ -3928,7 +3928,7 @@ export const blogs = ([
   // ─── BLOG 101 ─────────────────────────────────────────────────────────
   {
     slug: "top-10-solar-inverters-pakistan",
-    title: "Top 10 Solar Inverters in Pakistan",
+    title: "Best Solar Inverters in Pakistan (2026): Top 10 Compared",
     metaDescription: "The 10 best solar inverters in Pakistan compared on efficiency, durability and features, plus how to choose the right one and what to watch out for.",
     date: "2025-11-12",
     category: "Residential",
@@ -4673,7 +4673,7 @@ export const blogs = ([
   // ─── BLOG 121 ───────────────────────────────────────────────────────────
   {
     slug: "net-metering-in-karachi-k-electric-process-and-2026-rules",
-    title: "Net Metering in Karachi: K-Electric Process and 2026 Rules",
+    title: "K-Electric Net Metering in Karachi: Process and 2026 Rules",
     metaDescription:
       "How net metering works for K-Electric customers in Karachi in 2026: the new export credit model, system limits, equipment rules and the application steps.",
     date: "2026-10-12",
