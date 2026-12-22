@@ -40,8 +40,8 @@ export function trackConversion(label: ConversionLabel, contentName?: string) {
     const name = contentName ?? method;
     window.fbq("track", event, name ? { content_name: name } : {});
   }
-  // ChatGPT Ads pixel: only form submits are reported, as the custom event "formsubmit"
+  // ChatGPT Ads pixel: only form submits are reported, as the standard "lead_created" customer action
   if (window.oaiq && label === "lead_form_submit") {
-    window.oaiq("measure", "custom", { type: "custom" }, { custom_event_name: "formsubmit" });
+    window.oaiq("measure", "lead_created", { type: "customer_action" });
   }
 }
