@@ -203,7 +203,7 @@ export default function RootLayout({
               var f=d.getElementsByTagName(s)[0];
               f.parentNode.insertBefore(j,f);
             }(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
-            oaiq("init",{pixelId:"${OPENAI_PIXEL_ID}",debug:true});
+            oaiq("init",{pixelId:"${OPENAI_PIXEL_ID}"});
           `}
         </Script>
 
