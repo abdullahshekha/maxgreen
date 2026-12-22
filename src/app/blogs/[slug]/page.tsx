@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
+import { Fragment } from "react";
 import { Calendar, Clock, User, Tag, ArrowLeft, ArrowRight } from "lucide-react";
 import Navbar from "@/components/ui/Navbar";
 import Footer from "@/components/ui/Footer";
@@ -193,6 +194,10 @@ export default async function BlogPostPage({ params }: Props) {
     ],
   };
 
+  const isGeyser = /geyser/i.test(blog.slug);
+  const h2Idx = blog.sections.map((x, i) => (x.type === "h2" ? i : -1)).filter((i) => i > 0);
+  const midCtaIndex = h2Idx.length >= 3 ? h2Idx[Math.floor(h2Idx.length / 2)] : -1;
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -312,7 +317,32 @@ export default async function BlogPostPage({ params }: Props) {
       {/* Article body */}
       <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="prose-like">
-          {blog.sections.map((section, i) => renderSection(section, i))}
+          {blog.sections.map((section, i) => (
+            <Fragment key={i}>
+              {i === midCtaIndex && (
+                <aside className="my-10 rounded-2xl border border-green-200 bg-green-50 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-5 not-prose">
+                  <div className="flex-1">
+                    <p className="text-green-700 font-bold text-xs tracking-widest uppercase mb-1">
+                      {isGeyser ? "Solar Geyser" : "Free Quote"}
+                    </p>
+                    <p className="text-gray-900 font-extrabold text-lg leading-snug">
+                      {isGeyser
+                        ? "Ready to order a solar geyser? 150L, 200L and 300L models in stock."
+                        : "Want to know what this costs for your home or business?"}
+                    </p>
+                  </div>
+                  <Link
+                    href={isGeyser ? "/solar-geyser/#place-order" : "/cost-estimator/#get-quote"}
+                    className="inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-3 rounded-full transition-colors whitespace-nowrap"
+                  >
+                    {isGeyser ? "Place Your Order" : "Get a Free Quote"}
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </aside>
+              )}
+              {renderSection(section, i)}
+            </Fragment>
+          ))}
         </div>
         <SiloNav slug={blog.slug} />
 
@@ -322,17 +352,17 @@ export default async function BlogPostPage({ params }: Props) {
             Ready to Go Solar?
           </span>
           <h3 className="text-2xl sm:text-3xl font-extrabold text-white mb-4">
-            Get Your Free Solar Survey Today
+            {isGeyser ? "Order Your Solar Geyser Today" : "Get Your Free Solar Survey Today"}
           </h3>
           <p className="text-green-300 mb-7 max-w-xl mx-auto">
             Our team will visit your site, assess your energy needs, and provide
             a custom NEPRA-compliant proposal — absolutely free.
           </p>
           <Link
-            href="/contact-us/"
+            href={isGeyser ? "/solar-geyser/#place-order" : "/cost-estimator/#get-quote"}
             className="inline-flex items-center gap-2 bg-green-600 hover:bg-green-500 text-white font-bold px-8 py-4 rounded-full transition-all duration-200 hover:shadow-2xl hover:shadow-green-500/30 hover:-translate-y-0.5"
           >
-            Book Free Survey
+            {isGeyser ? "Place Your Order" : "Get a Free Quote"}
             <ArrowRight className="w-5 h-5" />
           </Link>
         </div>
