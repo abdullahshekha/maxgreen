@@ -16,6 +16,10 @@ const transporter = nodemailer.createTransport({
   tls: {
     rejectUnauthorized: false,
   },
+  // A dead or unreachable mail server must never hold the form open (nodemailer's defaults are ~2 minutes).
+  connectionTimeout: 10_000,
+  greetingTimeout: 10_000,
+  socketTimeout: 15_000,
 });
 
 const RECAPTCHA_SCORE_THRESHOLD = 0.5;
@@ -123,6 +127,24 @@ export async function POST(request: NextRequest) {
     console.error("[contact-api][sheets] append failed:", error);
   }
 
+  // ChatGPT Ads server-side conversion (same event_id as the browser pixel, so it is de-duplicated).
+  // Sent as soon as the lead is safely stored, before the slower email step. Never throws.
+  let capiSent = false;
+  const sendCapi = async () => {
+    capiSent = true;
+    const safeId = typeof eventId === "string" && eventId.length > 0 && eventId.length <= 100 ? eventId : crypto.randomUUID();
+    const page = attr("submitPage");
+    await sendLeadCreatedEvent({
+      eventId: safeId,
+      sourceUrl: "https://www.maxgreenenergy.com.pk" + (page.startsWith("/") ? page : "/"),
+      oppref: request.cookies.get("__oppref")?.value || undefined,
+      obref: request.cookies.get("__obref")?.value || undefined,
+      ipAddress: request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || undefined,
+      userAgent: request.headers.get("user-agent") || undefined,
+    });
+  };
+  if (sheetOk) await sendCapi();
+
   // Email notifications — always attempted, never blocked by the sheet path above.
   try {
     const salesRecipients = (process.env.SALES_NOTIFY_EMAILS || process.env.SMTP_USER || "")
@@ -169,21 +191,8 @@ export async function POST(request: NextRequest) {
     console.error("[contact-api][email] send failed:", error);
   }
 
-  // ChatGPT Ads server-side conversion (same event_id as the browser pixel, so it is de-duplicated).
-  // Only for captured leads; never throws, so it cannot affect the response.
-  if (sheetOk || emailOk) {
-    const safeId = typeof eventId === "string" && eventId.length > 0 && eventId.length <= 100 ? eventId : crypto.randomUUID();
-    const origin = "https://www.maxgreenenergy.com.pk";
-    const page = attr("submitPage");
-    await sendLeadCreatedEvent({
-      eventId: safeId,
-      sourceUrl: origin + (page.startsWith("/") ? page : "/"),
-      oppref: request.cookies.get("__oppref")?.value || undefined,
-      obref: request.cookies.get("__obref")?.value || undefined,
-      ipAddress: request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || undefined,
-      userAgent: request.headers.get("user-agent") || undefined,
-    });
-  }
+  // Fallback: sheet write failed but the email went through, so the lead was still captured.
+  if (!capiSent && emailOk) await sendCapi();
 
   if (!sheetOk && !emailOk) {
     console.error("[contact-api] DEGRADED: both sheet and email failed — lead NOT captured", {
