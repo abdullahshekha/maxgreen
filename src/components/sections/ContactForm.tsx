@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Send, CheckCircle, Loader2 } from "lucide-react";
-import { trackConversion } from "@/lib/gtag";
+import { trackConversion, newEventId } from "@/lib/gtag";
 import { isValidPkPhone } from "@/lib/phone";
 import { getRecaptchaToken, loadRecaptcha } from "@/lib/recaptcha";
 import { getAttribution } from "@/lib/attribution";
@@ -49,14 +49,15 @@ export default function ContactForm({ light = false }: { light?: boolean }) {
 
     setStatus("loading");
     try {
+      const eventId = newEventId();
       const recaptchaToken = await getRecaptchaToken("contact_form_submit");
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, phone, source: "contact-form", recaptchaToken, attribution: getAttribution() }),
+        body: JSON.stringify({ ...form, phone, source: "contact-form", recaptchaToken, eventId, attribution: getAttribution() }),
       });
       if (!res.ok) throw new Error("Request failed");
-      trackConversion("lead_form_submit");
+      trackConversion("lead_form_submit", undefined, eventId);
       setStatus("success");
       setForm({ name: "", phone: "", email: "", city: "Karachi", capacity: "", message: "", website: "" });
       router.push("/thank-you");

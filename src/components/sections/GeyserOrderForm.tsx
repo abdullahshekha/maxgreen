@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { ShoppingCart, CheckCircle, Loader2 } from "lucide-react";
-import { trackConversion } from "@/lib/gtag";
+import { trackConversion, newEventId } from "@/lib/gtag";
 import { isValidPkPhone } from "@/lib/phone";
 import { getRecaptchaToken, loadRecaptcha } from "@/lib/recaptcha";
 import { getAttribution } from "@/lib/attribution";
@@ -63,6 +63,7 @@ export default function GeyserOrderForm() {
     setStatus("loading");
     try {
       const selected = MODELS.find((m) => m.value === form.model);
+      const eventId = newEventId();
       const recaptchaToken = await getRecaptchaToken("geyser_order_submit");
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -77,11 +78,12 @@ export default function GeyserOrderForm() {
           website: form.website,
           source: "solar-geyser-order",
           recaptchaToken,
+          eventId,
           attribution: getAttribution(),
         }),
       });
       if (!res.ok) throw new Error("Request failed");
-      trackConversion("lead_form_submit", "solar-geyser");
+      trackConversion("lead_form_submit", "solar-geyser", eventId);
       setStatus("success");
       setForm(emptyForm);
       router.push("/thank-you");

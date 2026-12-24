@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { appendLeadToSheet } from "@/lib/googleSheets";
+import { sendLeadCreatedEvent } from "@/lib/openaiCapi";
 
 export const runtime = "nodejs";
 
@@ -48,7 +49,7 @@ async function verifyRecaptcha(token: string | undefined): Promise<{ ok: boolean
 }
 
 export async function POST(request: NextRequest) {
-  const { name, phone, email, city, capacity, message, source, website, recaptchaToken, attribution } =
+  const { name, phone, email, city, capacity, message, source, website, recaptchaToken, attribution, eventId } =
     await request.json();
 
   // Client-supplied, so treat as untrusted text: strings only, length-capped.
@@ -166,6 +167,22 @@ export async function POST(request: NextRequest) {
     emailOk = true;
   } catch (error) {
     console.error("[contact-api][email] send failed:", error);
+  }
+
+  // ChatGPT Ads server-side conversion (same event_id as the browser pixel, so it is de-duplicated).
+  // Only for captured leads; never throws, so it cannot affect the response.
+  if (sheetOk || emailOk) {
+    const safeId = typeof eventId === "string" && eventId.length > 0 && eventId.length <= 100 ? eventId : crypto.randomUUID();
+    const origin = "https://www.maxgreenenergy.com.pk";
+    const page = attr("submitPage");
+    await sendLeadCreatedEvent({
+      eventId: safeId,
+      sourceUrl: origin + (page.startsWith("/") ? page : "/"),
+      oppref: request.cookies.get("__oppref")?.value || undefined,
+      obref: request.cookies.get("__obref")?.value || undefined,
+      ipAddress: request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || undefined,
+      userAgent: request.headers.get("user-agent") || undefined,
+    });
   }
 
   if (!sheetOk && !emailOk) {

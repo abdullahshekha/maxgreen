@@ -30,7 +30,15 @@ const META_EVENT: Record<ConversionLabel, { event: "Lead" | "Contact"; method?: 
 };
 
 // contentName tags the Meta event (e.g. "solar-geyser" on Lead) so audiences can be split by product
-export function trackConversion(label: ConversionLabel, contentName?: string) {
+// One ID per form submission: sent to the browser pixel and to /api/contact so the server-side
+// ChatGPT Ads event is recognised as the same conversion and not counted twice.
+export function newEventId(): string {
+  return typeof crypto !== "undefined" && "randomUUID" in crypto
+    ? crypto.randomUUID()
+    : `evt_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+}
+
+export function trackConversion(label: ConversionLabel, contentName?: string, eventId?: string) {
   if (typeof window === "undefined") return;
   if (window.gtag) {
     window.gtag("event", "conversion", { send_to: CONVERSION_SEND_TO[label] });
@@ -42,6 +50,6 @@ export function trackConversion(label: ConversionLabel, contentName?: string) {
   }
   // ChatGPT Ads pixel: only form submits are reported, as the standard "lead_created" customer action
   if (window.oaiq && label === "lead_form_submit") {
-    window.oaiq("measure", "lead_created", { type: "customer_action" });
+    window.oaiq("measure", "lead_created", { type: "customer_action" }, eventId ? { event_id: eventId } : {});
   }
 }

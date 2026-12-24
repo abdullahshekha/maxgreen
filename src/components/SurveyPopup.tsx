@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { X, CheckCircle2, Sun, Loader2 } from "lucide-react";
-import { trackConversion } from "@/lib/gtag";
+import { trackConversion, newEventId } from "@/lib/gtag";
 import { isValidPkPhone } from "@/lib/phone";
 import { getRecaptchaToken, loadRecaptcha } from "@/lib/recaptcha";
 import { getAttribution } from "@/lib/attribution";
@@ -55,6 +55,7 @@ export default function SurveyPopup() {
 
     setStatus("loading");
     try {
+      const eventId = newEventId();
       const recaptchaToken = await getRecaptchaToken(isGeyser ? "geyser_popup_submit" : "survey_popup_submit");
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -70,11 +71,12 @@ export default function SurveyPopup() {
           source: isGeyser ? "solar-geyser-order" : "survey-popup",
           website: form.website,
           recaptchaToken,
+          eventId,
           attribution: getAttribution(),
         }),
       });
       if (!res.ok) throw new Error("Request failed");
-      trackConversion("lead_form_submit", isGeyser ? "solar-geyser" : undefined);
+      trackConversion("lead_form_submit", isGeyser ? "solar-geyser" : undefined, eventId);
       setIsSubmitted(true);
       setStatus("idle");
       sessionStorage.setItem(dismissKey, "1");
